@@ -37,10 +37,27 @@ class ExpenseViewModel(
             }
         }
 
+        // Cargar todos los gastos para calcular el total general
         viewModelScope.launch {
-            expenseRepo.getAllExpenses().collect { expenses ->
-                _state.update { it.copy(expenses = expenses) }
-                calculateTotal(expenses)
+            expenseRepo.getAllExpenses().collect { allExpenses ->
+                val selectedCategoryId = _state.value.selectedCategoryId
+                val filteredExpenses = if (selectedCategoryId != null) {
+                    allExpenses.filter { it.categoryId == selectedCategoryId }
+                } else {
+                    allExpenses
+                }
+                
+                _state.update { 
+                    it.copy(
+                        expenses = filteredExpenses,
+                        total = allExpenses.sumOf { it.amount },
+                        categoryTotal = if (selectedCategoryId != null) {
+                            filteredExpenses.sumOf { it.amount }
+                        } else {
+                            0.0
+                        }
+                    )
+                }
             }
         }
     }
@@ -49,24 +66,25 @@ class ExpenseViewModel(
         _state.update { it.copy(selectedCategoryId = catId) }
 
         viewModelScope.launch {
-            if (catId == null) {
-                expenseRepo.getAllExpenses().collect { expenses ->
-                    _state.update { it.copy(expenses = expenses) }
-                    calculateTotal(expenses)
+            expenseRepo.getAllExpenses().collect { allExpenses ->
+                val filteredExpenses = if (catId == null) {
+                    allExpenses
+                } else {
+                    allExpenses.filter { it.categoryId == catId }
                 }
-            } else {
-                expenseRepo.getExpensesByCategory(catId).collect { expenses ->
-                    _state.update { it.copy(expenses = expenses) }
-                    calculateTotal(expenses)
+                
+                _state.update { 
+                    it.copy(
+                        expenses = filteredExpenses,
+                        total = allExpenses.sumOf { it.amount },
+                        categoryTotal = if (catId != null) {
+                            filteredExpenses.sumOf { it.amount }
+                        } else {
+                            0.0
+                        }
+                    )
                 }
             }
         }
-    }
-
-    private fun calculateTotal(expenses: List<Any>) {
-        val totalAmount = expenses.sumOf {
-            (it as com.example.inv_gastosmvi_25nov.data.local.entity.ExpenseEntity).amount
-        }
-        _state.update { it.copy(total = totalAmount) }
     }
 }

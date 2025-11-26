@@ -8,5 +8,7 @@ data class ExpenseState(
     val expenses: List<ExpenseEntity> = emptyList(),
     val categories: List<CategoryEntity> = emptyList(),
     val selectedCategoryId: Int? = null,
-    val total: Double = 0.0
+    val total: Double = 0.0,
+    val categoryTotal: Double = 0.0
 )
+

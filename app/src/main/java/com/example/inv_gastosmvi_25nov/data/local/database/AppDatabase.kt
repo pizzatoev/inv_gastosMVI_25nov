@@ -1,9 +1,13 @@
 package com.example.inv_gastosmvi_25nov.data.local.database
 
+import android.content.Context
 import androidx.room.Database
+import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.inv_gastosmvi_25nov.data.local.dao.CategoryDao
 import com.example.inv_gastosmvi_25nov.data.local.dao.ExpenseDao
+import com.example.inv_gastosmvi_25nov.data.local.entity.CategoryEntity
+import com.example.inv_gastosmvi_25nov.data.local.entity.ExpenseEntity
 
 @Database(
     entities = [ExpenseEntity::class, CategoryEntity::class],

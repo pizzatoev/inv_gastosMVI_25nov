@@ -5,22 +5,24 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.inv_gastosmvi_25nov.MyApp
 import com.example.inv_gastosmvi_25nov.feature_expense_form.intent.ExpenseFormIntent
 import com.example.inv_gastosmvi_25nov.feature_expense_form.viewmodel.ExpenseFormViewModel
+import com.example.inv_gastosmvi_25nov.ui.AppViewModelFactory
 
 @Composable
 fun ExpenseFormScreen(
-    onBack: () -> Unit,
-    vm: ExpenseFormViewModel = viewModel(
-        factory = androidx.lifecycle.viewmodel.initializer {
-            ExpenseFormViewModel(
-                (this[androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MyApp)
-            )
+    onBack: () -> Unit
+) {
+    val context = LocalContext.current.applicationContext as MyApp
+    val vm: ExpenseFormViewModel = viewModel(
+        factory = AppViewModelFactory(context) { app ->
+            ExpenseFormViewModel(app)
         }
     )
-) {
+    
     val state by vm.state.collectAsState()
 
     LaunchedEffect(Unit) {

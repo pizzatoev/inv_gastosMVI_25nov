@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.inv_gastosmvi_25nov.feature_expenses.ui.ExpenseListScreen
+import com.example.inv_gastosmvi_25nov.feature_expense_form.ui.ExpenseFormScreen
+import com.example.inv_gastosmvi_25nov.feature_categories.ui.CategoryListScreen
 
 @Composable
 fun AppNavHost(navController: NavHostController) {
@@ -31,8 +34,7 @@ fun AppNavHost(navController: NavHostController) {
         // Categorías
         composable(NavigationRoutes.CATEGORY_LIST) {
             CategoryListScreen(
-                onBack = { navController.popBackStack() },
-                onAdd = { /* Luego lo añadimos */ }
+                onBack = { navController.popBackStack() }
             )
         }
     }
