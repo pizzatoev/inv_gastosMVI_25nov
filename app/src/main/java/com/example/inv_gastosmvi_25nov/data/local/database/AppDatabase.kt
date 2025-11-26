@@ -6,17 +6,20 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.inv_gastosmvi_25nov.data.local.dao.CategoryDao
 import com.example.inv_gastosmvi_25nov.data.local.dao.ExpenseDao
+import com.example.inv_gastosmvi_25nov.data.local.dao.IncomeDao
 import com.example.inv_gastosmvi_25nov.data.local.entity.CategoryEntity
 import com.example.inv_gastosmvi_25nov.data.local.entity.ExpenseEntity
+import com.example.inv_gastosmvi_25nov.data.local.entity.IncomeEntity
 
 @Database(
-    entities = [ExpenseEntity::class, CategoryEntity::class],
-    version = 1
+    entities = [ExpenseEntity::class, CategoryEntity::class, IncomeEntity::class],
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun expenseDao(): ExpenseDao
     abstract fun categoryDao(): CategoryDao
+    abstract fun incomeDao(): IncomeDao
 
     companion object {
 
@@ -28,7 +31,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "gastos_db"
-                ).build().also { INSTANCE = it }
+                )
+                .fallbackToDestructiveMigration() // Permite recrear la BD si cambia la versión
+                .build().also { INSTANCE = it }
             }
     }
 }
