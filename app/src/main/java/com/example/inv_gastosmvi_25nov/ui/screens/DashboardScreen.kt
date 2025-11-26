@@ -132,13 +132,13 @@ fun DashboardScreen(
                         Spacer(Modifier.height(12.dp))
                         Text(
                             text = "Bs ${String.format(Locale.getDefault(), "%.2f", state.total)}",
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
                         )
                         Text(
                             text = "Total Gastos",
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.labelLarge,
                             color = Color.White.copy(alpha = 0.9f),
                             modifier = Modifier.padding(top = 4.dp)
                         )
@@ -177,13 +177,13 @@ fun DashboardScreen(
                             Spacer(Modifier.height(12.dp))
                             Text(
                                 text = "${state.categoryExpenses.size}",
-                                style = MaterialTheme.typography.titleLarge,
+                                style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
                             Text(
                                 text = "Categorías",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.labelLarge,
                                 color = Color.White.copy(alpha = 0.9f),
                                 modifier = Modifier.padding(top = 4.dp)
                             )

@@ -133,7 +133,7 @@ fun ExpenseListScreen(
                         )
                         Text(
                             "Bs ${String.format(Locale.getDefault(), "%.2f", state.total)}",
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = pastelMorado
                         )
